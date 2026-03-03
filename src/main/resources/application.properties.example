@@ -1,0 +1,30 @@
+spring.application.name=hotelbooking
+
+# Server encoding for Vietnamese
+server.servlet.encoding.charset=UTF-8
+server.servlet.encoding.enabled=true
+server.servlet.encoding.force=true
+
+# Database Configuration (MySQL)
+# Override with environment variables: DB_URL, DB_USERNAME, DB_PASSWORD
+spring.datasource.url=${DB_URL:jdbc:mysql://localhost:3306/hotel_booking?createDatabaseIfNotExist=true&useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true&useUnicode=true&characterEncoding=UTF-8}
+spring.datasource.username=${DB_USERNAME:your_username}
+spring.datasource.password=${DB_PASSWORD:your_password}
+spring.datasource.driver-class-name=com.mysql.cj.jdbc.Driver
+
+# JPA/Hibernate Configuration
+spring.jpa.hibernate.ddl-auto=${JPA_DDL_AUTO:update}
+spring.jpa.show-sql=${JPA_SHOW_SQL:true}
+spring.jpa.properties.hibernate.format_sql=true
+spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.MySQLDialect
+
+# Server Configuration
+server.port=${SERVER_PORT:8080}
+
+# JWT Configuration
+# IMPORTANT: Override JWT_SECRET with your own secret key in production!
+jwt.secret=${JWT_SECRET:your_jwt_secret_base64_encoded}
+jwt.expiration=${JWT_EXPIRATION:86400000}
+
+# Booking Configuration
+booking.hold.expiration.minutes=${BOOKING_HOLD_MINUTES:15}
